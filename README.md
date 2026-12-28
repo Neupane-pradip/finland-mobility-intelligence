@@ -19,7 +19,7 @@ Scope (v1): long-distance trains stopping at 2+ of Helsinki (HKI), Tampere (TPE)
 ![Pipeline architecture](docs/images/architecture.png)
 
 - **Daily Job** `fmi_daily` runs the 5 notebooks in order at 06:00 Helsinki time; a failure emails the owner.
-- **Late data lookback:** some arrival times reach the API after 06:00 (found with Delta time travel: 4 trains on 21 Dec had no arrival time at 06:00, all on time by the afternoon). A second job, `fmi_lookback`, reloads the day before yesterday at 07:00, so every day is corrected once its data is complete.
+- **Late data lookback:** some arrival times reach the API after 06:00 (found with Delta time travel: 4 trains on 21 Dec had no arrival time at 06:00, all on time by the afternoon). A second job, `fmi_lookback`, reloads the day before yesterday at 07:00, so every day is corrected once its data is complete. Both job definitions are saved in [`resources/`](resources) as a record of the live jobs; there is no `databricks.yml`, so they are not deployed from this repo.
 - **Safe reruns:** every layer replaces one day (`replaceWhere`, `MERGE`), so rerunning a day never duplicates rows. Checked by rerunning a loaded day: row counts unchanged in all 5 tables.
 - **Quality gate:** 5 checks on Silver are logged to `dq_results`; if any fails, Gold is not built.
 - **Tested logic:** the Silver, quality and Gold rules live in `src/fmi/` and are unit-tested with Spark; the notebooks import the same code.
