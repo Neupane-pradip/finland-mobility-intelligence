@@ -43,5 +43,6 @@ Bronze keeps all trains; filtering happens in Silver.
 | `src/fmi/gold.py` | `STATIONS`, `ON_TIME_MIN`, `build_legs`, `build_routes`, `build_stations` |
 | `src/fmi/table_docs.py` | `parse_dictionary`, `comment_sql`: data dictionary into Unity Catalog descriptions |
 | `genie/genie_agent.json` | Genie Agent setup: instructions, example SQL and benchmark questions |
+| `resources/*.job.yml` | Definitions of `fmi_daily` and `fmi_lookback`, exported from Databricks as a record (no `databricks.yml`, so not deployed from here) |
 | `tests/` | pytest on `src/fmi`; Spark tests use a local Spark and hand-made rows |
 | `.github/workflows/tests.yml` | Runs `pytest` on every push and pull request |
