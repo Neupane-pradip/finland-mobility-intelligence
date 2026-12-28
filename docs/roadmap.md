@@ -16,7 +16,7 @@
 | 11 | Genie Agent on the Gold tables | done |
 
 ## Business questions
-1. How late does each train reach its last triangle station?
+1. How late does each train reach its last stop among the three cities?
 2. Which route is most punctual?
 3. Which station has the worst departure delays?
 
