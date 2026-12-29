@@ -5,7 +5,8 @@ from pyspark.sql import functions as F
 from fmi.silver import SILVER_KEY
 
 # Delays outside this range (minutes) are data errors; null = no actual time, which is allowed.
-MIN_DELAY, MAX_DELAY = -70, 600
+# 1440 = 24 hours: a real storm delay of 10+ hours must not block the whole day.
+MIN_DELAY, MAX_DELAY = -70, 1440
 
 
 def run_checks(day: DataFrame) -> dict:
