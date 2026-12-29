@@ -1,6 +1,6 @@
 # Architecture
 
-![Pipeline flow: the Digitraffic API feeds five Databricks notebooks (fetch, Bronze, Silver, quality gate, Gold) and a dashboard. If a quality check fails, the run stops and sends an email. Train IC 45 on 15 December is followed through every step.](images/architecture.png)
+![Pipeline flow: the Digitraffic API feeds five Databricks notebooks (fetch, Bronze, Silver, quality gate, Gold), a dashboard and a Genie Agent. If a quality check fails, the run stops and sends an email. Train IC 45 on 15 December is followed through every step.](images/architecture.png)
 
 ## The flow, step by step
 1. **Fetch** (`00_fetch`): downloads one day of trains from the Digitraffic API and saves them unchanged as JSON Lines.
