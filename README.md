@@ -9,10 +9,11 @@ Every morning at 06:00, this project downloads yesterday's trains from the open 
 It covers long-distance trains that stop in at least two of the three cities: Helsinki (HKI), Tampere (TPE) and Turku (TKU). A train is on time if it arrives less than 5 minutes late.
 
 ## Results (28 Nov - 28 Dec 2026, 31 days)
-- **Overall:** 3,276 trains, 2.5 min late on average, 86.1% on time, worst 164 min (PYO 274, Tampere-Helsinki, 27 Dec).
-- **Most punctual route:** Helsinki-Turku (HKI-TKU) 97.0% on time, 1.0 min average delay.
-- **Least punctual:** the Helsinki-Tampere line, both ways: HKI-TPE 78.7% and TPE-HKI 83.2% on time, 3.8 and 2.7 min average delay. It is also the busiest line: 2,005 of the 3,276 trains (61%).
-- **Worst station for departures:** Tampere (TPE), 13.4% of departures 5+ min late; Helsinki (HKI) 4.7%, Turku (TKU) 3.4%.
+- **All trains:** 3,276 trains. Of those that arrived, 86.1% were on time, and the average delay was 2.5 min.
+- **Best route:** Helsinki to Turku, 97.0% on time, 1.0 min average delay.
+- **Worst route:** Helsinki to Tampere, 78.7% on time, 3.8 min average delay. The other direction was next: 83.2% and 2.7 min. This is also the busiest line, with 2,005 trains in both directions (61%).
+- **Late departures (5+ min):** Tampere 13.4%, Helsinki 4.7%, Turku 3.4%.
+- **Longest delay:** 164 min, night train PYO 274 from Tampere to Helsinki on 27 Dec.
 
 ![FMI Train Punctuality dashboard](docs/images/dashboard.png)
 
@@ -62,15 +63,21 @@ pytest
 ```
 
 ## Dashboard
-AI/BI dashboard `FMI Train Punctuality` ([source](FMI%20Train%20Punctuality.lvdash.json)), reading the Gold tables: a KPI row with four counters (trains incl. cancelled, shown as the exact count; on-time % of arrived trains; average delay in minutes; latest day loaded), on-time % and average arrival delay by route, on-time % per day per route, late departures % by station, worst 20 arrivals.
-Route and station % are computed from summed counts, never by averaging daily %, so busy days weigh more.
+The dashboard `FMI Train Punctuality` ([source](FMI%20Train%20Punctuality.lvdash.json)) shows:
+- number of trains, on-time %, average delay and the latest day loaded
+- on-time % and average delay for each route
+- on-time % per day between Helsinki and Tampere
+- late departures for each station
+- the 20 most delayed arrivals
+
+Percentages over several days are calculated from the number of trains, not by averaging the daily percentages. This way busy days count more.
 
 ## Genie Agent
 You can also ask questions in plain English, for example "Which route was most punctual?". The Genie Agent `FMI Train Punctuality Q&A` ([setup](genie/genie_agent.json)) writes the SQL and answers from the Gold tables.
 
 ![Genie answer: Helsinki-Turku was the most punctual route, 96.9% on time, with a bar chart of all six routes](docs/images/genie_answer.png)
 
-This answer covers 28 Nov - 27 Dec, 6 days more than the results above, so the numbers differ a little.
+This answer covers 28 Nov - 27 Dec, one day less than the results above, so the numbers can differ a little.
 
 - **Test:** I asked it 9 questions with known answers (25 Dec 2026). In Agent mode, where a judge scores the whole answer, all 9 were correct. A stricter run that compares SQL results marked 1 correct, 6 to review by hand and 2 wrong. That mode can mark an answer wrong for having extra columns or using another table, even when the numbers agree.
 - **Mistake found and fixed:** it said Helsinki-Turku trains were 1.2 min late on average. The correct number was 0.95. It had averaged the daily averages, so I added a rule and a test question for this.
