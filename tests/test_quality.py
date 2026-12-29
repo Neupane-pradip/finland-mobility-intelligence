@@ -15,11 +15,12 @@ def row(hour, event="ARRIVAL", delay=0):
 
 def test_each_check_counts_only_its_own_bad_rows(spark):
     # Arrange: one clean row, its exact duplicate, one wild delay,
-    # one unknown event type, one null delay (allowed), and one null key column.
+    # one 11-hour delay (allowed), one unknown event type, one null delay (allowed), and one null key column.
     day = spark.createDataFrame([
         row(8),
         row(8),                 # duplicate key
-        row(9, delay=700),      # 700 min late: data error
+        row(9, delay=1441),     # over 24 hours late: data error
+        row(13, delay=660),     # 11 hours late in a storm: real, must pass
         row(10, event="STOP"),  # not ARRIVAL or DEPARTURE
         row(11, delay=None),    # no actual time yet: must pass
         # Null key column: MERGE couldn't match it on rerun. It must not

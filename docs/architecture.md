@@ -37,7 +37,7 @@ Bronze keeps all trains; filtering happens in Silver.
 | Where | What |
 |---|---|
 | `notebooks/` | Read tables, call shared logic, write with replaceWhere/MERGE, check results |
-| `src/fmi/dates.py` | `resolve_run_date`: which day a run processes |
+| `src/fmi/dates.py` | `resolve_run_date`, `run_date_from_widgets`: which day a run processes |
 | `src/fmi/silver.py` | `SILVER_KEY`, `build_stop_events`: raw trains into one row per stop event, `keep_scope_trains`: trains stopping at 2+ scope stations |
 | `src/fmi/quality.py` | `run_checks`: the 5 quality checks, failed-row count per check |
 | `src/fmi/gold.py` | `STATIONS`, `ON_TIME_MIN`, `build_legs`, `build_routes`, `build_stations` |
