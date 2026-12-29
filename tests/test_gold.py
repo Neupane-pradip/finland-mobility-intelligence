@@ -23,7 +23,7 @@ def test_on_time_rule_edge(spark):
     # Arrange: 2 trains HKI -> TPE, one each side of the 5-minute rule.
     stops = spark.createDataFrame([
         stop(1, "HKI", "DEPARTURE", "08:00", 0),
-        stop(1, "TPE", "ARRIVAL", "09:30", 6),   # 6 min late -> not on time
+        stop(1, "TPE", "ARRIVAL", "09:30", 5),   # exactly 5 min late -> not on time
         stop(2, "HKI", "DEPARTURE", "10:00", 0),
         stop(2, "TPE", "ARRIVAL", "11:30", 4),   # 4 min late -> on time
     ], COLUMNS)
@@ -35,6 +35,23 @@ def test_on_time_rule_edge(spark):
     assert legs[1].route == "HKI-TPE"
     assert legs[1].on_time is False
     assert legs[2].on_time is True
+
+def test_leg_ends_at_the_last_arrival(spark):
+    # Arrange: a train from the north (e.g. Oulu) stops at TPE and goes on to HKI,
+    # so it has 2 arrivals in scope, with different delays.
+    stops = spark.createDataFrame([
+        stop(1, "TPE", "ARRIVAL", "08:00", 9),
+        stop(1, "TPE", "DEPARTURE", "08:05", 7),
+        stop(1, "HKI", "ARRIVAL", "09:45", 2),
+    ], COLUMNS)
+
+    # Act
+    leg = build_legs(stops).first()
+
+    # Assert: destination, time and delay all come from HKI, not from the stop at TPE.
+    assert leg.route == "TPE-HKI"
+    assert leg.arrived_at == datetime(2026, 12, 1, 9, 45)
+    assert leg.arrival_delay_min == 2
 
 def test_no_actual_arrival_means_no_delay(spark):
     # Arrange: the train left HKI but has no actual arrival at TPE,
