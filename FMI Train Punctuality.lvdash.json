@@ -21,7 +21,8 @@
       "displayName": "route_daily",
       "queryLines": [
         "SELECT departure_date, route, on_time_pct, avg_delay_min, trains\r\n",
-        "FROM workspace.fmi.gold_route_daily"
+        "FROM workspace.fmi.gold_route_daily\r\n",
+        "WHERE route IN ('HKI-TPE', 'TPE-HKI')"
       ]
     },
     {
@@ -47,6 +48,18 @@
         "WHERE arrival_delay_min IS NOT NULL\r\n",
         "ORDER BY arrival_delay_min DESC\r\n",
         "LIMIT 20"
+      ]
+    },
+    {
+      "name": "a9e19be1",
+      "displayName": "kpis",
+      "queryLines": [
+        "-- One row for the number boxes at the top.\r\n",
+        "SELECT COUNT(*) AS trains,\r\n",
+        "       -- AVG skips trains that never arrived, so this is % of arrived trains.\r\n",
+        "       ROUND(100 * AVG(CAST(on_time AS INT)), 1) AS on_time_pct,\r\n",
+        "       ROUND(AVG(arrival_delay_min), 1) AS avg_delay_min\r\n",
+        "FROM workspace.fmi.gold_train_legs"
       ]
     }
   ],
@@ -97,9 +110,9 @@
             }
           },
           "position": {
-            "x": 0,
-            "y": 2,
-            "width": 12,
+            "x": 9,
+            "y": 1,
+            "width": 3,
             "height": 2
           }
         },
@@ -275,7 +288,7 @@
                 "showTitle": true,
                 "showDescription": false,
                 "title": {
-                  "value": "<span style=\"font-weight: 400;\">*On Time % Per Day*</span>",
+                  "value": "<span style=\"font-weight: 400;\">*On time % per day, Helsinki-Tampere*</span>",
                   "fields": []
                 }
               },
@@ -291,7 +304,7 @@
                 },
                 "y": {
                   "fieldName": "avg(on_time_pct)",
-                  "displayName": "On-time %",
+                  "displayName": "On time % per day",
                   "scale": {
                     "type": "quantitative"
                   }
@@ -487,10 +500,7 @@
               "encodings": {
                 "text": {
                   "lines": [
-                    "### <span style=\"text-align:center;display:block\">*FMI Train Punctuality*</span>\n",
-                    "\n",
-                    "<span style=\"text-align:center;display:block\"><span style=\"font-size: 14px;\">**Long distance trains between Helsinki (HKI), Tampere (TPE) and Turku (TKU). On time = less than 5 min late at arrival. Data: Digitraffic, updated daily at 06:00.**</span></span>\n",
-                    "<p>&nbsp;</p>\n"
+                    "<span style=\"text-align:center;display:block\"><span style=\"font-size: 14px;\">**Long distance trains between Helsinki (HKI), Tampere (TPE) and Turku (TKU). On time = less than 5 min late at arrival. Data: Digitraffic, updated daily at 06:00.**</span></span>\n"
                   ],
                   "fields": []
                 }
@@ -501,6 +511,142 @@
             "x": 0,
             "y": 0,
             "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-trains",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a9e19be1",
+                  "fields": [
+                    {
+                      "name": "sum(trains)",
+                      "expression": "SUM(`trains`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Trains (incl. cancelled)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(trains)",
+                  "rowNumber": 0,
+                  "format": {
+                    "abbreviation": "none",
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-on-time",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a9e19be1",
+                  "fields": [
+                    {
+                      "name": "sum(on_time_pct)",
+                      "expression": "SUM(`on_time_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "On time % (of arrived)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(on_time_pct)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 1,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-avg-delay",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a9e19be1",
+                  "fields": [
+                    {
+                      "name": "sum(avg_delay_min)",
+                      "expression": "SUM(`avg_delay_min`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average delay (min)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_delay_min)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 1,
+            "width": 3,
             "height": 2
           }
         }
