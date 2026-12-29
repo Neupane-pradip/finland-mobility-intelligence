@@ -49,7 +49,7 @@ The main rules are in `src/fmi/`. The notebooks import them, so the daily job ru
 | File | What is tested |
 |---|---|
 | `dates.py` | No date means yesterday; a wrong date gives an error |
-| `silver.py` | Only trains that stop in at least two of the cities are kept |
+| `silver.py` | Raw fields go into the right columns; only trains that stop in at least two of the cities are kept |
 | `quality.py` | Each check finds its own kind of bad row; a day with no data fails |
 | `gold.py` | The 5-minute rule; trains that never arrived don't count in the on-time % |
 | `table_docs.py` | Table and column descriptions are read correctly |
