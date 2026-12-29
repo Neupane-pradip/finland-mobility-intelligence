@@ -304,7 +304,7 @@
                 },
                 "y": {
                   "fieldName": "avg(on_time_pct)",
-                  "displayName": "On time % per day, Helsinki-Tampere",
+                  "displayName": "On time % per day",
                   "scale": {
                     "type": "quantitative"
                   }
@@ -535,14 +535,21 @@
             "spec": {
               "frame": {
                 "showTitle": true,
-                "title": "Trains (incl. cancelled)"
+                "title": {
+                  "value": "Trains (incl. cancelled)",
+                  "fields": []
+                }
               },
               "version": 2,
               "widgetType": "counter",
               "encodings": {
                 "value": {
                   "fieldName": "sum(trains)",
-                  "rowNumber": 0
+                  "rowNumber": 0,
+                  "format": {
+                    "abbreviation": "none",
+                    "type": "number-plain"
+                  }
                 }
               },
               "data": {

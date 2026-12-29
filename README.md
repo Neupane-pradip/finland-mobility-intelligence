@@ -7,11 +7,11 @@ A daily Databricks pipeline fetches every train from the open Digitraffic API, c
 
 Scope (v1): long-distance trains stopping at 2+ of Helsinki (HKI), Tampere (TPE), Turku (TKU). On time = under 5 min late at arrival.
 
-## Results (28 Nov - 21 Dec 2026, 24 days)
-- **Overall:** 2,596 trains, 2.7 min late on average, 84.4% on time, worst 146 min (IC 45, Helsinki-Tampere, 15 Dec).
-- **Most punctual route:** Helsinki-Turku (HKI-TKU) 97.2% on time, 0.9 min average delay.
-- **Least punctual:** the Helsinki-Tampere line, both ways: HKI-TPE 76.5% and TPE-HKI 80.3% on time, 4.1 and 3.0 min average delay. It is also the busiest line: 1,583 of the 2,596 trains (61%).
-- **Worst station for departures:** Tampere (TPE), 14.9% of departures 5+ min late; Helsinki (HKI) 5.1%, Turku (TKU) 3.5%.
+## Results (28 Nov - 28 Dec 2026, 31 days)
+- **Overall:** 3,276 trains, 2.5 min late on average, 86.1% on time, worst 164 min (PYO 274, Tampere-Helsinki, 27 Dec).
+- **Most punctual route:** Helsinki-Turku (HKI-TKU) 97.0% on time, 1.0 min average delay.
+- **Least punctual:** the Helsinki-Tampere line, both ways: HKI-TPE 78.7% and TPE-HKI 83.2% on time, 3.8 and 2.7 min average delay. It is also the busiest line: 2,005 of the 3,276 trains (61%).
+- **Worst station for departures:** Tampere (TPE), 13.4% of departures 5+ min late; Helsinki (HKI) 4.7%, Turku (TKU) 3.4%.
 
 ![FMI Train Punctuality dashboard](docs/images/dashboard.png)
 
@@ -60,8 +60,7 @@ pytest
 ```
 
 ## Dashboard
-AI/BI dashboard `FMI Train Punctuality` ([source](FMI%20Train%20Punctuality.lvdash.json)), reading the Gold tables:
-latest day loaded, on-time % and average arrival delay by route, on-time % per day per route, late departures % by station, worst 20 arrivals.
+AI/BI dashboard `FMI Train Punctuality` ([source](FMI%20Train%20Punctuality.lvdash.json)), reading the Gold tables: a KPI row with four counters (trains incl. cancelled, shown as the exact count; on-time % of arrived trains; average delay in minutes; latest day loaded), on-time % and average arrival delay by route, on-time % per day per route, late departures % by station, worst 20 arrivals.
 Route and station % are computed from summed counts, never by averaging daily %, so busy days weigh more.
 
 ## Genie Agent
