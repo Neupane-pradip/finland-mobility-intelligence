@@ -500,7 +500,7 @@
               "encodings": {
                 "text": {
                   "lines": [
-                    "<span style=\"text-align:center;display:block\"><span style=\"font-size: 14px;\">**Long distance trains between Helsinki (HKI), Tampere (TPE) and Turku (TKU). On time = less than 5 min late at arrival. Data: Digitraffic, updated daily at 06:00.**</span></span>\n"
+                    "<span style=\"text-align:center;display:block\"><span style=\"font-size: 14px;\">**Long distance trains between Helsinki (HKI), Tampere (TPE) and Turku (TKU). On time = less than 5 min late at arrival. Updated daily at 06:00. Source: [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/), license [CC 4.0 BY](https://creativecommons.org/licenses/by/4.0/), data filtered and summarised.**</span></span>\n"
                   ],
                   "fields": []
                 }

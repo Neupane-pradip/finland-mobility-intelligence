@@ -86,6 +86,9 @@ This answer covers 28 Nov - 27 Dec, one day less than the results above, so the 
 ## Next steps
 Add all of Finland and the reasons for delays. The raw data already has every train in Finland and codes for the delay causes. See the [roadmap](docs/roadmap.md#future-work-all-of-finland-and-delay-causes).
 
+## Data source
+Source: [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/), license [CC 4.0 BY](https://creativecommons.org/licenses/by/4.0/). This project filters and summarises the data.
+
 ## Docs
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
